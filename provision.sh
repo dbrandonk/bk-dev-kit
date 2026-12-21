@@ -29,6 +29,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt install -y --fix-missing \
   trash-cli \
   tree \
   universal-ctags \
+  unzip \
   vim \
   vim-gtk3 \
   wget \
@@ -46,6 +47,10 @@ uv tool install --force magic-wormhole
 
 # Python 3.11
 uv python install 3.11
+
+# Install AWS CLI v2
+curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
+aws --version
 
 # install rust
 yes | rustup self uninstall || true
