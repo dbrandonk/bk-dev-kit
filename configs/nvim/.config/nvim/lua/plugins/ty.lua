@@ -3,6 +3,8 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      -- No inlay hints in Python.
+      inlay_hints = { exclude = { "python" } },
       servers = {
         ty = {},
       },
