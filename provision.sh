@@ -29,7 +29,6 @@ sudo DEBIAN_FRONTEND=noninteractive apt install -y --fix-missing \
   trash-cli \
   tree \
   universal-ctags \
-  unzip \
   vim \
   vim-gtk3 \
   wget \
@@ -52,12 +51,11 @@ uv python install 3.11
 curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
 aws --version
 
-# install rust
-yes | rustup self uninstall || true
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
-. "$HOME/.cargo/env"
-
-cargo install ripgrep --features pcre2
+# Install ripgrep
+curl -fLo /tmp/ripgrep_16.0.0_amd64.deb https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep_16.0.0-1_amd64.deb
+sudo apt install -y /tmp/ripgrep_16.0.0_amd64.deb
+rm /tmp/ripgrep_16.0.0_amd64.deb
+rg --pcre2-version # need PCRE2 for nvim's rip-substitute.
 
 # Install fzf.
 ~/.fzf/uninstall || true

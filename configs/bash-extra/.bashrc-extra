@@ -201,10 +201,6 @@ stty -ixon
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 
 #####################################################################################
-# enable rust tools
-[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-
-#####################################################################################
 # enable pipx/uv tools
 case ":$PATH:" in
   *":$HOME/.local/bin:"*) ;;
