@@ -22,10 +22,6 @@ COPY provision.sh /root/.bk-dev-kit/provision.sh
 COPY configs /root/.bk-dev-kit/configs
 RUN bash /root/.bk-dev-kit/provision.sh
 
-# installing FileBrowser Quantum
-RUN wget -qO /usr/local/bin/filebrowser https://github.com/gtsteffaniak/filebrowser/releases/download/v2.1.0-stable/linux-amd64-filebrowser \
-&& chmod +x /usr/local/bin/filebrowser
-
 # installing opencode
 RUN curl -fsSL https://opencode.ai/install | bash
 
