@@ -157,11 +157,8 @@ dev()
 (
  xhost +SI:localuser:root
 
- # Try to exec into the dev container, if it's running
- if docker exec -it bk-dev-container /bin/bash; then :
-
- # If the container is stopped, try to start it
- elif docker start -ai bk-dev-container; then :
+ # Start the container if it's stopped. Does nothing if it's already running.
+ if docker start bk-dev-container > /dev/null; then :
 
  # No dev container is running, lets try and start the gpu version of the container first.
  elif docker compose -f "$BK_DEV_KIT/docker-compose.yml" up -d bk-developer; then :
@@ -169,8 +166,11 @@ dev()
  # Nothing is started and could not start the gpu version of the container, kick of the cpu version.
  else
    echo "Failed to start GPU container, starting CPU-only container..."
-   docker compose -f "$BK_DEV_KIT/docker-compose.yml" up -d bk-developer-no-gpu
+   docker compose -f "$BK_DEV_KIT/docker-compose.yml" up -d bk-developer-no-gpu || return 1
  fi
+
+ # Open a shell.
+ docker exec -it bk-dev-container /bin/bash
 )
 
 dev-stop()
