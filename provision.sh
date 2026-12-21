@@ -44,6 +44,9 @@ export PATH="$HOME/.local/bin:$PATH"
 command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh -s -- --no-modify-path
 uv tool install --force magic-wormhole
 
+# Python 3.11
+uv python install 3.11
+
 # install rust
 yes | rustup self uninstall || true
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
