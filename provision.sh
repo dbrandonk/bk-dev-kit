@@ -39,10 +39,11 @@ sudo DEBIAN_FRONTEND=noninteractive apt install -y --fix-missing \
 pipx install --force ast-grep-cli
 pipx install --force pynvim
 
-# uv (only if missing), then magic-wormhole as a uv tool.
+# uv (only if missing) and some tooling.
 export PATH="$HOME/.local/bin:$PATH"
 command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh -s -- --no-modify-path
 uv tool install --force magic-wormhole
+uv tool install --force sqlite-web
 
 # Python 3.11
 uv python install 3.11
