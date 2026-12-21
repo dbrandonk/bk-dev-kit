@@ -99,6 +99,7 @@ alias logs="sudo find /var/log -type f -exec file {} \; | grep 'text' | cut -d' 
 alias gs='git status'
 gbl () ( git blame $@ | vim -R -)
 alias gc='git checkout'
+alias gd='git difftool'
 
 #################################################################################
 #FUNCTIONS
@@ -195,10 +196,14 @@ export TMOUT=0
 #####################################################################################
 # Disable software flow control
 stty -ixon
-#
+
 #####################################################################################
 # nvim
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+
+#####################################################################################
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
 
 #####################################################################################
 # enable pipx/uv tools
