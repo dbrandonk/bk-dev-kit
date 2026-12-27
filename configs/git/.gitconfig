@@ -1,0 +1,12 @@
+[diff]
+	tool = nvimdiff
+[difftool]
+	prompt = false
+	trustExitCode = true
+[merge]
+	tool = nvimdiff
+[mergetool]
+	prompt = false
+	trustExitCode = true
+[core]
+	editor = nvim
