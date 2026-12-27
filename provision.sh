@@ -79,8 +79,8 @@ rm -rf ~/.cache/nvim
 
 # Link configs
 CONFIGS_DIR="$(dirname "$(realpath "$0")")/configs"
-mkdir -p ~/.config
-if ! stow --restow --dir="$CONFIGS_DIR" --target="$HOME" bash-extra tmux vim nvim; then
+mkdir -p ~/.config ~/.claude/skills
+if ! stow --restow --dir="$CONFIGS_DIR" --target="$HOME" bash-extra tmux vim nvim claude; then
   echo "ERROR: stow could not link the configs. A real file (not a stow link) already existed."
   exit 1
 fi
